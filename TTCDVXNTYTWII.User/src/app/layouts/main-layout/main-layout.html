@@ -1,5 +1,3 @@
-
-
 <div class="body">
     <div class="banner">
         <div class="veterinary"></div>
@@ -11,83 +9,21 @@
 
 
 
-    <div class="grid wide"> <!-- capacity wide-standard -->
+    <div class="grid wide">
         <div class="title-capacity row">
             <p>Năng lực phân tích - xét nghiệm</p>
         </div>
         <div class="capacity-detail row">
 
-            <!-- Có tính lặp lại -->
+            @for(item of NangLucXetNghiem; track item.id) {
             <a class="remove-style-a l-2 m-2 c-4" href="#">
                 <div class="capacity-item">
-                    <!-- <i class="fa-solid fa-triangle-exclamation icon-capacity"></i> -->
-                    <img src="../../../assets/images/nangluc/duluongthuoc.png" alt="" class="image-capacity">
-                    <span class="style-text-capacity">Tồn dư kim loại nặng</span>
+                    <img [src]="baseApiUrl + item.HinhAnh" [alt]="item.TenNangLuc" loading="lazy"
+                        class="image-capacity">
+                    <span class="style-text-capacity">{{ item.TenNangLuc }}</span>
                 </div>
             </a>
-
-            <a class="remove-style-a l-2 m-2 c-4" href="#">
-                <div class="capacity-item">
-                    <img src="../../../assets/images/nangluc/thuoc.png" alt="" class="image-capacity">
-                    <span class="style-text-capacity">Tồn dư kháng sinh</span>
-                </div>
-            </a>
-
-            <a class="remove-style-a l-2 m-2 c-4" href="#">
-                <div class="capacity-item">
-                    <img src="../../../assets/images/nangluc/canhbao.png" alt="" class="image-capacity">
-                    <span class="style-text-capacity">Tồn dư các chất cấm và thuốc bảo vệ thực vật</span>
-                </div>
-            </a>
-
-            <a class="remove-style-a l-2 m-2 c-4" href="#">
-                <div class="capacity-item">
-                    <img src="../../../assets/images/nangluc/thucpham.png" alt="" class="image-capacity">
-                    <span class="style-text-capacity">Tồn dư các chỉ tiêu vi sinh vật, nấm mốc trong thực
-                        phẩm</span>
-                </div>
-            </a>
-
-            <a class="remove-style-a l-2 m-2 c-4" href="#">
-                <div class="capacity-item">
-                    <img src="../../../assets/images/nangluc/thucanchannuoi.png" alt="" class="image-capacity">
-                    <span class="style-text-capacity">Tồn dư các chỉ tiêu trong thức ăn chăn nuôi, trong thức ăn
-                        thủy
-                        sản</span>
-                </div>
-            </a>
-
-            <a class="remove-style-a l-2 m-2 c-4" href="#">
-                <div class="capacity-item">
-                    <img src="../../../assets/images/nangluc/vesinhthuy.png" alt="" class="image-capacity">
-                    <span class="style-text-capacity">Kiểm tra, xét nghiệm và đánh giá về điều kiện vệ sinh thú y
-                        trong
-                        chăn nuôi và thủy sản</span>
-                </div>
-            </a>
-
-            <a class="remove-style-a l-2 m-2 c-4" href="#">
-                <div class="capacity-item">
-                    <img src="../../../assets/images/nangluc/nuocdung.png" alt="" class="image-capacity">
-                    <span class="style-text-capacity">Kiểm tra, xét nghiệm và đánh giá nước thải, nước dùng</span>
-                </div>
-            </a>
-
-            <a class="remove-style-a l-2 m-2 c-4" href="#">
-                <div class="capacity-item">
-                    <img src="../../../assets/images/nangluc/enviroment.png" alt="" class="image-capacity">
-                    <span class="style-text-capacity">Kiểm tra, xét nghiệm và đánh giá về môi trường và không khí
-                        trong
-                        chăn nuôi và thủy sản</span>
-                </div>
-            </a>
-
-            <a class="remove-style-a l-2 m-2 c-4" href="#">
-                <div class="capacity-item">
-                    <img src="../../../assets/images/nangluc/chungnhan.png" alt="" class="image-capacity">
-                    <span class="style-text-capacity">Cấp xét nghiệm, phân tích và cấp giấy xét nghiệm</span>
-                </div>
-            </a>
+            }
 
         </div>
     </div>
@@ -99,6 +35,28 @@
             </div>
 
             <div class="layout-grid">
+                @if(isLoading) {
+                <p>Đang tải ...</p>
+                }
+                @else if(error){
+                <p class="text-danger">{{ error }}</p>
+                }
+                @else if(HoatDongNoiBat.length == 0) {
+                <p>Chưa có hoạt động nổi bật nào!</p>
+                }
+                @else {
+                @for(item of HoatDongNoiBat; track item.id) {
+                <a href="" class="featured-activities-box remove-style-a">
+                    <img class="featured-activities-image" [src]="baseApiUrl + item.HinhAnh" [alt]="item.TenTin"
+                        loading="lazy">
+                    <div class="featuered-activities-title">
+                        <span class="featured-tile color-white">{{ item.TenTin }}</span>
+                        <br>
+                        <span class="featured-content color-white">{{ item.MoTa }}</span>
+                    </div>
+                </a>
+                }
+                }
                 <!-- Có tính lặp lại -->
                 <a href="" class="featured-activities-box remove-style-a">
                     <!-- <div class="featured-activities-image"></div> -->
@@ -127,8 +85,7 @@
                 </a>
 
 
-                <a href="" class="featured-activities-box remove-style-a">
-                    <!-- <div class="featured-activities-image"></div> -->
+                <!-- <a href="" class="featured-activities-box remove-style-a">
                     <img class="featured-activities-image"
                         src="https://cdxntw2.com.vn/upload/images/2021/02/600x450-1612235119-single_news1-swinefeverforweb.jpg"
                         alt="">
@@ -146,7 +103,6 @@
                 </a>
 
                 <a href="" class="featured-activities-box remove-style-a">
-                    <!-- <div class="featured-activities-image"></div> -->
                     <img class="featured-activities-image"
                         src="https://cdxntw2.com.vn/upload/images/2019/08/600x450-1564627626-single_news1-ndukhangsinhtrongthucpham1.jpg"
                         alt="">
@@ -165,7 +121,6 @@
 
 
                 <a href="" class="featured-activities-box remove-style-a">
-                    <!-- <div class="featured-activities-image"></div> -->
                     <img class="featured-activities-image"
                         src="https://cdxntw2.com.vn/upload/images/2023/05/600x450-1683273889-single_news1-1d8a2b6d6677489693e87754e9.jpg"
                         alt="">
@@ -184,7 +139,6 @@
 
 
                 <a href="" class="featured-activities-box remove-style-a">
-                    <!-- <div class="featured-activities-image"></div> -->
                     <img class="featured-activities-image"
                         src="https://cdxntw2.com.vn/upload/images/2021/02/600x450-1612235119-single_news1-swinefeverforweb.jpg"
                         alt="">
@@ -202,7 +156,6 @@
                 </a>
 
                 <a href="" class="featured-activities-box remove-style-a">
-                    <!-- <div class="featured-activities-image"></div> -->
                     <img class="featured-activities-image"
                         src="https://cdxntw2.com.vn/upload/images/2019/05/600x450-1557389109-single_news1-thitboxaothapcamdspl4.jpg"
                         alt="">
@@ -217,7 +170,7 @@
                             chất
                             lỏng, rắn hoặc khí.</span>
                     </div>
-                </a>
+                </a> -->
 
 
             </div>
