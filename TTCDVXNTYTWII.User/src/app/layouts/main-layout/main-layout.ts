@@ -1,12 +1,15 @@
 import { Component, OnInit } from '@angular/core';
 import { MainServices } from './main.services';
-import { HoatDongNoiBat, NangLucXetNghiem } from './main.model';
+import { DoiTac, HoatDongNoiBat, NangLucXetNghiem } from './main.model';
 import { environment } from '../../../environments/environment';
+import { CommonModule } from '@angular/common';
 
 @Component({
   selector: 'app-main-layout',
   standalone: true,
-  imports: [],
+  imports: [
+    CommonModule
+  ],
   templateUrl: './main-layout.html',
   styleUrl: './main-layout.css',
 })
@@ -14,14 +17,18 @@ export class MainLayout implements OnInit {
 
   NangLucXetNghiem: NangLucXetNghiem[] = [];
   HoatDongNoiBat: HoatDongNoiBat[] = [];
+  DoiTac: DoiTac[] = [];
   isLoading: boolean = true;
   error: string = "";
-  readonly baseApiUrl = environment.apiUrl;
+  readonly baseCdnUrl = environment.cdnUrl;
 
   constructor(private mainServices: MainServices) { }
 
   ngOnInit(): void {
+    console.log("--> ngOnInit bắt đầu chạy!");
     this.getNangLuc();
+    this.getHoatDongNoiBat();
+    // this.getDoiTac();
   }
 
   getNangLuc() {
@@ -31,6 +38,7 @@ export class MainLayout implements OnInit {
         this.isLoading = false;
       },
       error: (err) => {
+        this.isLoading = false;
         this.error = err;
       }
     });
@@ -43,6 +51,20 @@ export class MainLayout implements OnInit {
         this.isLoading = false;
       },
       error: (err) => {
+        this.isLoading = false;
+        this.error = err;
+      }
+    });
+  }
+
+  getDoiTac() {
+    this.mainServices.getDoiTac().subscribe({
+      next: (data) => {
+        this.DoiTac = data;
+        this.isLoading = false;
+      },
+      error: (err) => {
+        this.isLoading = false;
         this.error = err;
       }
     });

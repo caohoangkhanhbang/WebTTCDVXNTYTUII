@@ -18,7 +18,7 @@
             @for(item of NangLucXetNghiem; track item.id) {
             <a class="remove-style-a l-2 m-2 c-4" href="#">
                 <div class="capacity-item">
-                    <img [src]="baseApiUrl + item.HinhAnh" [alt]="item.TenNangLuc" loading="lazy"
+                    <img [src]="baseCdnUrl + '/images/nangluc/' + item.HinhAnh" [alt]="item.TenNangLuc" loading="lazy"
                         class="image-capacity">
                     <span class="style-text-capacity">{{ item.TenNangLuc }}</span>
                 </div>
@@ -47,8 +47,8 @@
                 @else {
                 @for(item of HoatDongNoiBat; track item.id) {
                 <a href="" class="featured-activities-box remove-style-a">
-                    <img class="featured-activities-image" [src]="baseApiUrl + item.HinhAnh" [alt]="item.TenTin"
-                        loading="lazy">
+                    <img class="featured-activities-image" [src]="baseCdnUrl + '/images/' + item.HinhAnh"
+                        [alt]="item.TenTin" loading="lazy">
                     <div class="featuered-activities-title">
                         <span class="featured-tile color-white">{{ item.TenTin }}</span>
                         <br>
@@ -78,8 +78,6 @@
                             một kỹ thuật phân tích để xác định dấu vết nồng độ đa nguyên tố và đồng vị trong các mẫu
                             chất
                             lỏng, rắn hoặc khí.
-
-
                         </span>
                     </div>
                 </a>
@@ -193,26 +191,32 @@
             <div class="news-container">
                 <div class="news-left-container">
                     <!-- Có tính lặp lại -->
+                    @if(isLoading) {
+                    <p>Đang tải ...</p>
+                    }
+                    @else if(error){
+                    <p class="text-danger">{{ error }}</p>
+                    }
+                    @else if(HoatDongNoiBat.length == 0) {
+                    <p>Chưa có hoạt động nổi bật nào!</p>
+                    }
+                    @else {
+                    @for(item of HoatDongNoiBat; track item.id) {
                     <div class="news-style">
                         <div class="container-image-news">
-                            <img class="news-image-style"
-                                src="https://cdn-dynmedia-1.microsoft.com/is/image/microsoftcorp/1078728-What_sNew-03-416x312?resMode=sharp2&op_usm=1.5,0.65,15,0&wid=2000&hei=858&qlt=100&fit=constrain"
-                                alt="">
+                            <img class="news-image-style" [src]="baseCdnUrl + '/images/'+ item.HinhAnh"
+                                [alt]="item.TenTin">
                         </div>
-                        <div class="news-title">Đại hội Chi bộ Trung tâm Kiểm tra vệ sinh thú y Trung ương II, nhiệm
-                            kỳ
-                            2025 - 2027</div>
-                        <div class="news-content">Đại hội Chi bộ Trung tâm Kiểm tra vệ sinh thú y Trung ương II,
-                            nhiệm
-                            kỳ 2025 - 2027</div>
+                        <div class="news-title">{{ item.TenTin }}</div>
+                        <div class="news-content">{{ item.MoTa }}</div>
 
                         <div class="news-time-container">
                             <div class="news-categori">Tin từ trung tâm</div>
-                            <div class="news-time">04/11/2025</div>
+                            <div class="news-time">{{item.NgayTao | date : 'dd/MM/yyyy'}}</div>
                         </div>
                         <a href="#" class="news-handle remove-style-a">Tìm hiểu thêm</a>
                     </div>
-
+                    }}
                     <div class="news-style">
                         <div class="container-image-news">
                             <img class="news-image-style"
@@ -232,96 +236,28 @@
                         </div>
                         <a href="#" class="news-handle remove-style-a">Tìm hiểu thêm</a>
                     </div>
-
-                    <div class="news-style">
-                        <div class="container-image-news">
-                            <img class="news-image-style"
-                                src="https://cdxntw2.com.vn/upload/images/2025/05/600x450-1747109027-single_news4-e1cc53a973c47c98e0c906578f.jpg"
-                                alt="">
-                        </div>
-                        <div class="news-title">Đại hội Chi bộ Trung tâm Kiểm tra vệ sinh thú y Trung ương II, nhiệm
-                            kỳ
-                            2025 - 2027</div>
-                        <div class="news-content">Đại hội Chi bộ Trung tâm Kiểm tra vệ sinh thú y Trung ương II,
-                            nhiệm
-                            kỳ 2025 - 2027</div>
-
-                        <div class="news-time-container">
-                            <div class="news-categori">Tin từ trung tâm</div>
-                            <div class="news-time">04/11/2025</div>
-                        </div>
-                        <a href="#" class="news-handle remove-style-a">Tìm hiểu thêm</a>
-                    </div>
-
-                    <div class="news-style">
-                        <div class="container-image-news">
-                            <img class="news-image-style"
-                                src="https://cdn-dynmedia-1.microsoft.com/is/image/microsoftcorp/1078728-What_sNew-03-416x312?resMode=sharp2&op_usm=1.5,0.65,15,0&wid=2000&hei=858&qlt=100&fit=constrain"
-                                alt="">
-                        </div>
-                        <div class="news-title">Đại hội Chi bộ Trung tâm Kiểm tra vệ sinh thú y Trung ương II, nhiệm
-                            kỳ
-                            2025 - 2027</div>
-                        <div class="news-content">Đại hội Chi bộ Trung tâm Kiểm tra vệ sinh thú y Trung ương II,
-                            nhiệm
-                            kỳ 2025 - 2027</div>
-
-                        <div class="news-time-container">
-                            <div class="news-categori">Tin từ trung tâm</div>
-                            <div class="news-time">04/11/2025</div>
-                        </div>
-                        <a href="#" class="news-handle remove-style-a">Tìm hiểu thêm</a>
-                    </div>
-
-
                 </div>
 
                 <div class="news-right-container">
                     <!-- Có tính lặp lại -->
+                    @if(isLoading) {
+                    <p>Đang tải ...</p>
+                    }
+                    @else if(error){
+                    <p class="text-danger">{{ error }}</p>
+                    }
+                    @else if(HoatDongNoiBat.length == 0) {
+                    <p>Chưa có hoạt động nổi bật nào!</p>
+                    }
+                    @else {
+                    @for(item of HoatDongNoiBat; track item.id) {
                     <a href="" class="news-right-item remove-style-a">
-                        <img class="news-image-right"
-                            src="https://cdn-dynmedia-1.microsoft.com/is/image/microsoftcorp/1028194-image-researcher-2000x1500?resMode=sharp2&op_usm=1.5,0.65,15,0&wid=2000&hei=858&qlt=100&fmt=png-alpha&fit=constrain"
-                            alt="">
+                        <img class="news-image-right" [src]="baseCdnUrl + '/images/'+ item.HinhAnh" [alt]="item.TenTin">
                         <div class="news-right-title">
-                            Khảo sát tỉ lệ nhiễm vi sinh vật, ô nhiễm kim loại nặng và nitrit trong tổ yến tại một
-                            số
-                            tỉnh thành phía Nam
+                            {{item.TenTin}}
                         </div>
                     </a>
-
-                    <a href="" class="news-right-item remove-style-a">
-                        <img class="news-image-right"
-                            src="https://cdxntw2.com.vn/upload/images/2024/11/600x450-1730427103-single_news4-63105c422db19ab0e30e0c33e8.jpg"
-                            alt="">
-                        <div class="news-right-title">
-                            Khảo sát tỉ lệ nhiễm vi sinh vật, ô nhiễm kim loại nặng và nitrit trong tổ yến tại một
-                            số
-                            tỉnh thành phía Nam
-                        </div>
-                    </a>
-
-                    <a href="" class="news-right-item remove-style-a">
-                        <img class="news-image-right"
-                            src="https://cdn-dynmedia-1.microsoft.com/is/image/microsoftcorp/1028194-image-researcher-2000x1500?resMode=sharp2&op_usm=1.5,0.65,15,0&wid=2000&hei=858&qlt=100&fmt=png-alpha&fit=constrain"
-                            alt="">
-                        <div class="news-right-title">
-                            Khảo sát tỉ lệ nhiễm vi sinh vật, ô nhiễm kim loại nặng và nitrit trong tổ yến tại một
-                            số
-                            tỉnh thành phía Nam
-                        </div>
-                    </a>
-
-                    <a href="" class="news-right-item remove-style-a">
-                        <img class="news-image-right"
-                            src="https://cdn-dynmedia-1.microsoft.com/is/image/microsoftcorp/1028194-image-researcher-2000x1500?resMode=sharp2&op_usm=1.5,0.65,15,0&wid=2000&hei=858&qlt=100&fmt=png-alpha&fit=constrain"
-                            alt="">
-                        <div class="news-right-title">
-                            Khảo sát tỉ lệ nhiễm vi sinh vật, ô nhiễm kim loại nặng và nitrit trong tổ yến tại một
-                            số
-                            tỉnh thành phía Nam
-                        </div>
-                    </a>
-
+                    }}
                     <a href="" class="news-right-item remove-style-a">
                         <img class="news-image-right"
                             src="https://cdxntw2.com.vn/upload/images/2024/11/600x450-1730427103-single_news4-63105c422db19ab0e30e0c33e8.jpg"
@@ -332,76 +268,6 @@
                             tỉnh thành phía Nam
                         </div>
                     </a>
-
-                    <a href="" class="news-right-item remove-style-a">
-                        <img class="news-image-right"
-                            src="https://cdn-dynmedia-1.microsoft.com/is/image/microsoftcorp/1028194-image-researcher-2000x1500?resMode=sharp2&op_usm=1.5,0.65,15,0&wid=2000&hei=858&qlt=100&fmt=png-alpha&fit=constrain"
-                            alt="">
-                        <div class="news-right-title">
-                            Khảo sát tỉ lệ nhiễm vi sinh vật, ô nhiễm kim loại nặng và nitrit trong tổ yến tại một
-                            số
-                            tỉnh thành phía Nam
-                        </div>
-                    </a>
-
-                    <a href="" class="news-right-item remove-style-a">
-                        <img class="news-image-right"
-                            src="https://cdxntw2.com.vn/upload/images/2024/11/600x450-1730427103-single_news4-63105c422db19ab0e30e0c33e8.jpg"
-                            alt="">
-                        <div class="news-right-title">
-                            Khảo sát tỉ lệ nhiễm vi sinh vật, ô nhiễm kim loại nặng và nitrit trong tổ yến tại một
-                            số
-                            tỉnh thành phía Nam
-                        </div>
-                    </a>
-
-                    <a href="" class="news-right-item remove-style-a">
-                        <img class="news-image-right"
-                            src="https://cdn-dynmedia-1.microsoft.com/is/image/microsoftcorp/1028194-image-researcher-2000x1500?resMode=sharp2&op_usm=1.5,0.65,15,0&wid=2000&hei=858&qlt=100&fmt=png-alpha&fit=constrain"
-                            alt="">
-                        <div class="news-right-title">
-                            Khảo sát tỉ lệ nhiễm vi sinh vật, ô nhiễm kim loại nặng và nitrit trong tổ yến tại một
-                            số
-                            tỉnh thành phía Nam
-                        </div>
-                    </a>
-
-                    <a href="" class="news-right-item remove-style-a">
-                        <img class="news-image-right"
-                            src="https://cdn-dynmedia-1.microsoft.com/is/image/microsoftcorp/1028194-image-researcher-2000x1500?resMode=sharp2&op_usm=1.5,0.65,15,0&wid=2000&hei=858&qlt=100&fmt=png-alpha&fit=constrain"
-                            alt="">
-                        <div class="news-right-title">
-                            Khảo sát tỉ lệ nhiễm vi sinh vật, ô nhiễm kim loại nặng và nitrit trong tổ yến tại một
-                            số
-                            tỉnh thành phía Nam
-                        </div>
-                    </a>
-
-                    <a href="" class="news-right-item remove-style-a">
-                        <img class="news-image-right"
-                            src="https://cdxntw2.com.vn/upload/images/2024/11/600x450-1730427103-single_news4-63105c422db19ab0e30e0c33e8.jpg"
-                            alt="">
-                        <div class="news-right-title">
-                            Khảo sát tỉ lệ nhiễm vi sinh vật, ô nhiễm kim loại nặng và nitrit trong tổ yến tại một
-                            số
-                            tỉnh thành phía Nam
-                        </div>
-                    </a>
-
-                    <a href="" class="news-right-item remove-style-a">
-                        <img class="news-image-right"
-                            src="https://cdn-dynmedia-1.microsoft.com/is/image/microsoftcorp/1028194-image-researcher-2000x1500?resMode=sharp2&op_usm=1.5,0.65,15,0&wid=2000&hei=858&qlt=100&fmt=png-alpha&fit=constrain"
-                            alt="">
-                        <div class="news-right-title">
-                            Khảo sát tỉ lệ nhiễm vi sinh vật, ô nhiễm kim loại nặng và nitrit trong tổ yến tại một
-                            số
-                            tỉnh thành phía Nam
-                        </div>
-                    </a>
-
-
-
-
                 </div>
             </div>
         </div>
@@ -452,9 +318,6 @@
     <!-- Phần đối tác -->
     <div class="partner-container-maha">
 
-        <!-- <div class="animal-partner"></div>
-            <div class="animal-pig"></div> -->
-
         <div class="kbcenter partner-title-container">
             <h1 class="partner-title">Đối tác của chúng tôi</h1>
         </div>
@@ -467,13 +330,27 @@
                 <div class="blue-box"></div>
                 <div class="partner-box">
                     <!-- Có tính lặp lại -->
+                    @if(DoiTac && DoiTac.length > 0){
+                    @for(item of DoiTac; track $index){
                     <div class="partner-container-item">
                         <div class="partner-item">
-                            <img class="partner-image"
-                                src="https://navigates.vn/wp-content/uploads/2024/10/logo-dai-hoc-cong-thuong-tphcm.jpg"
-                                alt="">
+                            <img class="partner-image" [src]="baseCdnUrl + '/images/' + item.HinhAnh"
+                                [alt]="item.TenDoiTac">
                         </div>
                     </div>
+                    }
+                    @for(item of DoiTac; track $index){
+                    <div class="partner-container-item">
+                        <div class="partner-item">
+                            <img class="partner-image" [src]="baseCdnUrl + '/images/' + item.HinhAnh"
+                                [alt]="item.TenDoiTac">
+                        </div>
+                    </div>
+                    }
+                    }
+                    @else {
+                    <p>Không có đối tác nào</p>
+                    }
 
                     <div class="partner-container-item">
                         <div class="partner-item">
@@ -483,88 +360,6 @@
                         </div>
                     </div>
 
-                    <div class="partner-container-item">
-                        <div class="partner-item">
-                            <img class="partner-image"
-                                src="https://cdxntw2.com.vn/upload/images/2018/10/221x165-1539228114-single_banner2-LogoCTY2.jpg"
-                                alt="">
-                        </div>
-                    </div>
-
-                    <div class="partner-container-item">
-                        <div class="partner-item">
-                            <img class="partner-image"
-                                src="https://navigates.vn/wp-content/uploads/2024/10/logo-dai-hoc-cong-thuong-tphcm.jpg"
-                                alt="">
-                        </div>
-                    </div>
-
-                    <div class="partner-container-item">
-                        <div class="partner-item">
-                            <img class="partner-image"
-                                src="https://cdxntw2.com.vn/upload/images/2018/10/221x165-1539228136-single_banner2-Logobo.png"
-                                alt="">
-                        </div>
-                    </div>
-
-                    <div class="partner-container-item">
-                        <div class="partner-item">
-                            <img class="partner-image"
-                                src="https://cdxntw2.com.vn/upload/images/2018/10/221x165-1539228114-single_banner2-LogoCTY2.jpg"
-                                alt="">
-                        </div>
-                    </div>
-
-                    <!-- xóa -->
-                    <div class="partner-container-item">
-                        <div class="partner-item">
-                            <img class="partner-image"
-                                src="https://navigates.vn/wp-content/uploads/2024/10/logo-dai-hoc-cong-thuong-tphcm.jpg"
-                                alt="">
-                        </div>
-                    </div>
-
-                    <div class="partner-container-item">
-                        <div class="partner-item">
-                            <img class="partner-image"
-                                src="https://cdxntw2.com.vn/upload/images/2018/10/221x165-1539228136-single_banner2-Logobo.png"
-                                alt="">
-                        </div>
-                    </div>
-
-                    <div class="partner-container-item">
-                        <div class="partner-item">
-                            <img class="partner-image"
-                                src="https://cdxntw2.com.vn/upload/images/2018/10/221x165-1539228114-single_banner2-LogoCTY2.jpg"
-                                alt="">
-                        </div>
-                    </div>
-
-                    <div class="partner-container-item">
-                        <div class="partner-item">
-                            <img class="partner-image"
-                                src="https://navigates.vn/wp-content/uploads/2024/10/logo-dai-hoc-cong-thuong-tphcm.jpg"
-                                alt="">
-                        </div>
-                    </div>
-
-                    <div class="partner-container-item">
-                        <div class="partner-item">
-                            <img class="partner-image"
-                                src="https://cdxntw2.com.vn/upload/images/2018/10/221x165-1539228136-single_banner2-Logobo.png"
-                                alt="">
-                        </div>
-                    </div>
-
-                    <div class="partner-container-item">
-                        <div class="partner-item">
-                            <img class="partner-image"
-                                src="https://cdxntw2.com.vn/upload/images/2018/10/221x165-1539228114-single_banner2-LogoCTY2.jpg"
-                                alt="">
-                        </div>
-                    </div>
-
-                    <!-- Hết xóa -->
                 </div>
             </div>
         </div>

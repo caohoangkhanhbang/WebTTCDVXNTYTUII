@@ -50,7 +50,7 @@ namespace TTCDVXNTYTUII.API.Controllers
             var result = new List<object>();
             using (SqlConnection con = new SqlConnection(connect))
             {
-                using (SqlCommand cmd = new SqlCommand("SELECT id, TenTin, MoTa, HinhAnh FROM Tin", con))
+                using (SqlCommand cmd = new SqlCommand("SELECT id, TenTin, MoTa, HinhAnh, NgayTao FROM Tin", con))
                 {
                     await con.OpenAsync();
                     using (SqlDataReader read = await cmd.ExecuteReaderAsync())
@@ -62,7 +62,8 @@ namespace TTCDVXNTYTUII.API.Controllers
                                 id = read["id"],
                                 TenTin = read["TenTin"]?.ToString() ?? string.Empty,
                                 MoTa = read["MoTa"]?.ToString() ?? string.Empty,
-                                HinhAnh = read["HinhAnh"]?.ToString() ?? string.Empty
+                                HinhAnh = read["HinhAnh"]?.ToString() ?? string.Empty,
+                                NgayTao = read["NgayTao"]?.ToString() ?? string.Empty,
                             });
                         }
                     }

@@ -1,4 +1,4 @@
 /* You can add global styles to this file, and also import other style files */
-@import "./assets/css/base.css";
-@import "./assets/css/style.css";
-@import "./assets/css/responsive.css";
+@import "../public/assets/css/base.css";
+@import "../public/assets/css/style.css";
+@import "../public/assets/css/responsive.css";

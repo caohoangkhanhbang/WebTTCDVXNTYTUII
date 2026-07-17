@@ -1,3 +1,4 @@
+using Microsoft.Extensions.FileProviders;
 using TTCDVXNTYTUII.API.Services;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -23,6 +24,15 @@ builder.Services.AddCors(options =>
                         .AllowAnyHeader());                    // Cho phép các Header gửi lên
 });
 
+// Cấu hình thư mục lưu ảnh tải lên bên ngoài thư mục chứa code 
+var uploadsFolderPath = Path.Combine(Directory.GetCurrentDirectory(), "..", "uploads-folder");
+
+// Tự động tạo thư mục nếu chưa tồn tại
+if (!Directory.Exists(uploadsFolderPath))
+{
+    Directory.CreateDirectory(uploadsFolderPath);
+}
+
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
@@ -37,7 +47,11 @@ app.UseCors("AllowAngularClient");
 app.UseHttpsRedirection();
 
 //Cho phép truy cập vào thư mục wwwroot để phục vụ các tệp tĩnh (như hình ảnh, CSS, JS)
-app.UseStaticFiles();
+app.UseStaticFiles(new StaticFileOptions
+{
+    FileProvider = new PhysicalFileProvider(uploadsFolderPath),
+    RequestPath = "/cdn" // Client sẽ truy cập qua URL: https://your-domain.com/cdn/my-image.jpg
+});
 
 app.UseAuthorization();
 

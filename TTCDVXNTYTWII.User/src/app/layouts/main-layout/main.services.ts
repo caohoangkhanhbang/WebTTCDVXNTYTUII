@@ -1,10 +1,10 @@
 import { HttpClient } from "@angular/common/http";
 import { Injectable } from "@angular/core";
 import { Observable } from "rxjs";
-import { NangLucXetNghiem } from "./main.model";
-import { HoatDongNoiBat } from "./main.model";
+import { NangLucXetNghiem, HoatDongNoiBat, DoiTac } from "./main.model";
+import { environment } from "../../../environments/environment";
 
-const API_URL = "https://localhost:7234/api/NangLucXetNghiem";
+const API_URL = environment.apiUrl + '/NangLucXetNghiem';
 
 @Injectable({
     providedIn: 'root'
@@ -21,6 +21,10 @@ export class MainServices {
 
     getHoatDongNoiBat(): Observable<HoatDongNoiBat[]> {
         return this.http.get<HoatDongNoiBat[]>(`${API_URL}/hoat-dong-noi-bat`);
+    }
+
+    getDoiTac(): Observable<DoiTac[]> {
+        return this.http.get<DoiTac[]>(`${API_URL}/doi-tac`);
     }
 
 }

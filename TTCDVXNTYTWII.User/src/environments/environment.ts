@@ -1,4 +1,5 @@
 export const environment = {
     production: false,
-    apiUrl: 'https://localhost:7234/' //Môi trường test
+    apiUrl: 'https://localhost:7234/api', //Môi trường test
+    cdnUrl: 'https://localhost:7234/cdn'
 };
