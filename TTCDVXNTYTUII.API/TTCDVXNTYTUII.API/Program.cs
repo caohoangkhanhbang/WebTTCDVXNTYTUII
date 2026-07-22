@@ -14,6 +14,7 @@ builder.Services.AddControllers()
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
 builder.Services.AddSingleton<IConnectionService, ConnectionService>();
+builder.Services.AddScoped<IManipulationDB, ManipulationDB>();
 
 //1. Cho phép truy cập từ Angular Client bằng cách sử dụng CORS
 builder.Services.AddCors(options =>

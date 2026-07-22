@@ -27,6 +27,9 @@
             ],
             "styles": [
               "src/styles.css"
+            ],
+            "scripts": [
+              "public/assets/js/handle.js"
             ]
           },
           "configurations": {
