@@ -1,6 +1,6 @@
 <div class="body">
     <div class="banner">
-        <div class="veterinary"></div>
+        <div class="veterinary" [style.background]="'url('+baseCdnUrl+'/images/veterinary.png)'"></div>
         <div class="ncvd2">
             <p class="Ten-trung-tam">Trung tâm Chẩn đoán và Xét nghiệm Thú y Trung ương II</p>
         </div>
@@ -15,7 +15,7 @@
         </div>
         <div class="capacity-detail row">
 
-            @for(item of NangLucXetNghiem; track item.id) {
+            @for(item of NangLucXetNghiem(); track item.id) {
             <a class="remove-style-a l-2 m-2 c-4" href="#">
                 <div class="capacity-item">
                     <img [src]="baseCdnUrl + '/images/nangluc/' + item.HinhAnh" [alt]="item.TenNangLuc" loading="lazy"
@@ -41,11 +41,11 @@
                 @else if(error){
                 <p class="text-danger">{{ error }}</p>
                 }
-                @else if(HoatDongNoiBat.length == 0) {
+                @else if(HoatDongNoiBat().length == 0) {
                 <p>Chưa có hoạt động nổi bật nào!</p>
                 }
                 @else {
-                @for(item of HoatDongNoiBat; track item.id) {
+                @for(item of HoatDongNoiBat(); track item.id) {
                 <a href="" class="featured-activities-box remove-style-a">
                     <img class="featured-activities-image" [src]="baseCdnUrl + '/images/' + item.HinhAnh"
                         [alt]="item.TenTin" loading="lazy">
@@ -197,11 +197,11 @@
                     @else if(error){
                     <p class="text-danger">{{ error }}</p>
                     }
-                    @else if(HoatDongNoiBat.length == 0) {
+                    @else if(HoatDongNoiBat().length == 0) {
                     <p>Chưa có hoạt động nổi bật nào!</p>
                     }
                     @else {
-                    @for(item of HoatDongNoiBat; track item.id) {
+                    @for(item of HoatDongNoiBat(); track item.id) {
                     <div class="news-style">
                         <div class="container-image-news">
                             <img class="news-image-style" [src]="baseCdnUrl + '/images/'+ item.HinhAnh"
@@ -246,11 +246,11 @@
                     @else if(error){
                     <p class="text-danger">{{ error }}</p>
                     }
-                    @else if(HoatDongNoiBat.length == 0) {
+                    @else if(HoatDongNoiBat().length == 0) {
                     <p>Chưa có hoạt động nổi bật nào!</p>
                     }
                     @else {
-                    @for(item of HoatDongNoiBat; track item.id) {
+                    @for(item of HoatDongNoiBat(); track item.id) {
                     <a href="" class="news-right-item remove-style-a">
                         <img class="news-image-right" [src]="baseCdnUrl + '/images/'+ item.HinhAnh" [alt]="item.TenTin">
                         <div class="news-right-title">
@@ -278,7 +278,7 @@
 
 
     <!-- Phần tuyên truyền -->
-    <div class="block-info-container">
+    <div class="block-info-container" [style.background]="'url('+ baseCdnUrl +'/images/xet_nghiem_td.jpg)'">
         <div class="grid wide">
             <div style="z-index: 1;" class="row">
                 <div class="col l-12 c-12 m-12" style="z-index: 1;">
@@ -325,7 +325,8 @@
 
         <div class="partner-container grid">
 
-            <div class="partner-container-scroll">
+            <div class="partner-container-scroll"
+                [style.background]="'url('+ baseCdnUrl +'/images/doitacbackground.jpg)'">
                 <div class="red-box"></div>
                 <div class="blue-box"></div>
                 <div class="partner-box">

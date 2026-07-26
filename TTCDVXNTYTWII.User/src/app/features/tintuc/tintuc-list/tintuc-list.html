@@ -6,18 +6,33 @@
             <th>Nội dung</th>
             <th>Hình ảnh</th>
             <th>Ngày tạo</th>
-            <th>Người tạo</th>
-            <th>Người cập nhật</th>
-            <th>Ngày cập nhật</th>
             <th>Hiển thị</th>
         </tr>
     </thead>
     <tbody>
+        @for(item of TinTucArray; track item.id){
         <tr>
             <td>
-        
+                {{ item.TenTin }}
+            </td>
+            <td>
+                {{ item.MoTa }}
+            </td>
+            <td>
+                {{ item.NoiDung }}
+            </td>
+            <td>
+                <!-- {{ item.HinhAnh }} -->
+                <img width="100px" height="100px" [src]="baseCdnUrl + '/images/'+ item.HinhAnh" alt="">
+            </td>
+            <td>
+                {{ item.NgayTao | date : 'dd/MM/yyyy' }}
+            </td>
+            <td>
+                {{ item.HienThi }}
             </td>
         </tr>
+        }
     </tbody>
 
 </table>

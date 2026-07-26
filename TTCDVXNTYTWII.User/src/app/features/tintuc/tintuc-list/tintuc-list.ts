@@ -3,11 +3,14 @@ import { OnInit } from "@angular/core";
 import { TinTucServices } from "../services/tintuc-service";
 import { takeUntilDestroyed } from "@angular/core/rxjs-interop";
 import { finalize } from "rxjs";
+import { environment } from "../../../../environments/environment";
+import { DatePipe } from "@angular/common";
 
 @Component({
     selector: 'app-tintuc',
     standalone: true,
-    templateUrl: './tintuc-list.html'
+    templateUrl: './tintuc-list.html',
+    imports: [DatePipe]
 })
 
 export class TinTuc implements OnInit {
@@ -16,6 +19,7 @@ export class TinTuc implements OnInit {
     TinTucArray: any[] = [];
     isLoading: boolean = true;
     error: any = null;
+    baseCdnUrl: string = environment.cdnUrl;
 
     ngOnInit(): void {
         this.LoadTinTuc();
@@ -24,7 +28,7 @@ export class TinTuc implements OnInit {
     LoadTinTuc() {
         this.tinTucServices.TinTucList().pipe(
             finalize(() => this.isLoading = false),
-            takeUntilDestroyed()
+            // takeUntilDestroyed()
         ).subscribe({
             next: (data) => this.TinTucArray = data,
             error: (er) => this.error = er

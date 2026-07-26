@@ -5,7 +5,7 @@ export const routes: Routes = [
     // 1. Các trang SỬ DỤNG Layout chung
     {
         path: '',
-        loadComponent: () => import('./layouts/main-layout/main-layout').then(m=>m.MainLayout)
+        loadComponent: () => import('./layouts/main-layout/main-layout').then(m => m.MainLayout)
     },
     // {
     //     path: '',
@@ -21,11 +21,15 @@ export const routes: Routes = [
     },
     {
         path: 'gioithieu',
-        loadComponent: () => import('./layouts/gioithieu/gioithieu').then(m=> m.GioiThieu)
+        loadComponent: () => import('./layouts/gioithieu/gioithieu').then(m => m.GioiThieu)
     },
     {
         path: 'hoatdong',
         loadComponent: () => import('./layouts/hoatdong/hoatdong').then(m => m.HoatDong)
+    },
+    {
+        path: 'taotin',
+        loadComponent: () => import('./features/tintuc/tintuc-list/tintuc-list').then(m => m.TinTuc)
     },
     //  {
     //     path: 'khachhang',

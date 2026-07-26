@@ -8,4 +8,9 @@ import { RouterLink } from '@angular/router';
   templateUrl: './header.html',
   styleUrl: './header.css',
 })
-export class Header { }
+export class Header { 
+  isMenuOpen: boolean = false;
+  toggleMenu(){
+    this.isMenuOpen = !this.isMenuOpen;
+  }
+}

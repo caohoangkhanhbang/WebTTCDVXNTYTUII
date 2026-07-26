@@ -3,6 +3,7 @@ import { MainServices } from './main.services';
 import { DoiTac, HoatDongNoiBat, NangLucXetNghiem } from './main.model';
 import { environment } from '../../../environments/environment';
 import { CommonModule } from '@angular/common';
+import { signal } from '@angular/core';
 
 @Component({
   selector: 'app-main-layout',
@@ -15,8 +16,8 @@ import { CommonModule } from '@angular/common';
 })
 export class MainLayout implements OnInit {
 
-  NangLucXetNghiem: NangLucXetNghiem[] = [];
-  HoatDongNoiBat: HoatDongNoiBat[] = [];
+  NangLucXetNghiem = signal<NangLucXetNghiem[]>([]);
+  HoatDongNoiBat = signal<HoatDongNoiBat[]>([]);
   DoiTac: DoiTac[] = [];
   isLoading: boolean = true;
   error: string = "";
@@ -25,7 +26,6 @@ export class MainLayout implements OnInit {
   constructor(private mainServices: MainServices) { }
 
   ngOnInit(): void {
-    console.log("--> ngOnInit bắt đầu chạy!");
     this.getNangLuc();
     this.getHoatDongNoiBat();
     // this.getDoiTac();
@@ -34,7 +34,7 @@ export class MainLayout implements OnInit {
   getNangLuc() {
     this.mainServices.getNangLucXetNghiem().subscribe({
       next: (data) => {
-        this.NangLucXetNghiem = data;
+        this.NangLucXetNghiem.set(data);
         this.isLoading = false;
       },
       error: (err) => {
@@ -47,7 +47,7 @@ export class MainLayout implements OnInit {
   getHoatDongNoiBat() {
     this.mainServices.getHoatDongNoiBat().subscribe({
       next: (data) => {
-        this.HoatDongNoiBat = data;
+        this.HoatDongNoiBat.set(data);
         this.isLoading = false;
       },
       error: (err) => {

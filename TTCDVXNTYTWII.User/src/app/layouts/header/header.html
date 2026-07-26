@@ -3,7 +3,8 @@
     <div class="kbcenter">
         <div class="menu">
             <div class="logo-left">
-                <a class="logo-ncvd kbcenter" href="#"><img class="image-ncvd" src="/assets/logo/logoncvd2.png" alt="">
+                <a class="logo-ncvd kbcenter" routerLink="/"><img class="image-ncvd" src="/assets/logo/logoncvd2.png"
+                        alt="">
                     <p class="menu-text-logo">Trung tâm Chẩn đoán và Xét nghiệm thú y Trung ương II</p>
                 </a>
 
@@ -41,29 +42,29 @@
                 </a>
             </div>
 
-            <i class="fa-solid fa-bars bars-icon"></i>
+            <i class="fa-solid fa-bars bars-icon" (click)="toggleMenu()"></i>
 
-            <div class="menu-detail">
+            <div class="menu-detail" [class.active]="isMenuOpen">
                 <ul>
-                    <a class="menu-detail-resp" href="index.html">
+                    <a class="menu-detail-resp" routerLink="/">
                         <li>Trang chủ</li>
                     </a>
-                    <a class="menu-detail-resp" href="gioithieu.html">
+                    <a class="menu-detail-resp" routerLink="/gioithieu">
                         <li>Giới thiệu</li>
                     </a>
-                    <a class="menu-detail-resp" href="index.html">
+                    <a class="menu-detail-resp" routerLink="/hoatdong">
                         <li>Hoạt động</li>
                     </a>
-                    <a class="menu-detail-resp" href="index.html">
+                    <a class="menu-detail-resp" routerLink="/khachhang">
                         <li>Khách hàng</li>
                     </a>
-                    <a class="menu-detail-resp" href="TinTuc.html">
-                        <li>Tin tức</li>
+                    <a class="menu-detail-resp" routerLink="/tintuc">
+                        Tin tức
                     </a>
-                    <a class="menu-detail-resp" href="ChungToiLamGi.html">
+                    <a class="menu-detail-resp" routerLink="/hoidap">
                         <li>Hỏi đáp</li>
                     </a>
-                    <a class="menu-detail-resp" href="lienhe.html">
+                    <a class="menu-detail-resp" routerLink="/lienhe">
                         <li>Liên hệ</li>
                     </a>
                 </ul>
