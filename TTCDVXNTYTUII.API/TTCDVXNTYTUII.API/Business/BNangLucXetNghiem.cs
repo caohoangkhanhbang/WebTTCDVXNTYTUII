@@ -9,7 +9,7 @@ namespace TTCDVXNTYTUII.API.Business
             if (file == null || file.Length == 0)
                 return string.Empty;
             var fileName = Guid.NewGuid().ToString() + Path.GetExtension(file.FileName);
-            var folderPath = Path.Combine(Directory.GetCurrentDirectory(), "uploads-folder", "images");
+            var folderPath = Path.Combine(Directory.GetCurrentDirectory(), "..", "uploads-folder", "images");
             if (!Directory.Exists(folderPath))
             {
                 Directory.CreateDirectory(folderPath);

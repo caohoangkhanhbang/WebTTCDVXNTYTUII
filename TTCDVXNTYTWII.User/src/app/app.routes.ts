@@ -31,6 +31,10 @@ export const routes: Routes = [
         path: 'taotin',
         loadComponent: () => import('./features/tintuc/tintuc-list/tintuc-list').then(m => m.TinTuc)
     },
+    {
+        path: 'tintuccreate',
+        loadComponent: () => import('./features/tintuc/tintuc-edit/tintuc-edit').then(m => m.TinTucEdit)
+    },
     //  {
     //     path: 'khachhang',
     //     loadComponent: () => import('').then()
